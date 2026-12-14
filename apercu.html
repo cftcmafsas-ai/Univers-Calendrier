@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050d1b">
+<title>Calendrier égyptien — aperçu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#050d1b;--blue:#0a1c31;--cyan:#62e8ed;--cyan2:#b4ffff;--gold:#caa35f;--gold2:#f0d69b;--ink:#edf5f8;--muted:#91a9bd}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:14px Inter,system-ui,sans-serif;background:radial-gradient(ellipse at 42% 42%,#0d3140 0%,transparent 42%),radial-gradient(ellipse at 80% 10%,#10253b 0%,transparent 34%),linear-gradient(135deg,#020711,#08182b 52%,#030914);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1px 1px at 12% 16%,#c9ffff 98%,transparent),radial-gradient(1px 1px at 22% 68%,#d9c18d 98%,transparent),radial-gradient(1px 1px at 38% 23%,#c9ffff 98%,transparent),radial-gradient(1px 1px at 67% 12%,#c9ffff 98%,transparent),radial-gradient(1px 1px at 81% 70%,#d9c18d 98%,transparent),radial-gradient(1px 1px at 93% 36%,#c9ffff 98%,transparent);background-size:100% 100%}
+main{width:min(1480px,100%);margin:auto;padding:22px clamp(12px,2.4vw,34px) 30px;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 4px 18px}
+.brand{display:flex;align-items:center;gap:14px}.brandmark{width:46px;height:46px;border:1px solid #caa35f99;border-radius:50%;display:grid;place-items:center;color:var(--gold2);font:25px Cinzel;box-shadow:0 0 18px #62e8ed33,inset 0 0 14px #62e8ed22}
+h1{font:600 clamp(20px,2.6vw,29px) Cinzel,serif;letter-spacing:.1em;color:var(--gold2);margin:0;text-shadow:0 0 18px #caa35f44}
+.kicker{font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-top:4px}
+.ankh{font:42px Cinzel;color:var(--gold2);text-shadow:0 0 12px var(--cyan),0 0 27px #62e8ed88}
+.frame{position:relative;border:1px solid #caa35f99;border-radius:20px;padding:clamp(10px,1.5vw,20px);background:linear-gradient(135deg,#071426eF,#06101feF);box-shadow:inset 0 0 0 1px #f0d69b18,0 0 28px #62e8ed1c,0 25px 70px #0009}
+.frame:before,.frame:after{content:"";position:absolute;width:54px;height:54px;border-color:var(--gold);border-style:solid;filter:drop-shadow(0 0 8px #caa35f99);pointer-events:none}
+.frame:before{top:-1px;left:-1px;border-width:2px 0 0 2px;border-radius:19px 0 0}
+.frame:after{bottom:-1px;right:-1px;border-width:0 2px 2px 0;border-radius:0 0 19px}
+.layout{display:grid;grid-template-columns:minmax(260px,.92fr) 68px minmax(430px,1.35fr);gap:clamp(10px,1.5vw,22px);align-items:stretch;min-height:640px}
+.celestial{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;padding:20px 6px}
+.wheel{width:min(100%,440px);aspect-ratio:1;filter:drop-shadow(0 0 16px #62e8ed77)}
+.wheel svg{width:100%;height:100%;overflow:visible}
+.wheel .g{fill:none;stroke:var(--gold);stroke-width:2}.wheel .c{fill:none;stroke:var(--cyan);stroke-width:1.35}.wheel .f{fill:none;stroke:#b7d5d9;stroke-width:.7;opacity:.7}.wheel .eye{fill:none;stroke:var(--cyan2);stroke-width:3;filter:drop-shadow(0 0 5px var(--cyan))}
+.wheel text{font:10px Cinzel;fill:var(--gold2);letter-spacing:1.2px}
+.wheel-title{font:600 12px Cinzel;color:var(--gold2);letter-spacing:.17em;margin-top:-3px;text-align:center}
+.wheel-sub{font-size:10px;color:var(--muted);margin-top:7px;letter-spacing:.06em;text-align:center}
+.scarab{position:absolute;z-index:2;width:min(47%,200px);top:3%;left:50%;transform:translateX(-50%);filter:drop-shadow(0 0 7px #62e8edcc) drop-shadow(0 0 19px #caa35f77)}
+.scarab svg{width:100%;height:auto;overflow:visible}
+.scarab .wing{fill:#123746aa;stroke:#c8b17a;stroke-width:1.35}
+.scarab .filament{fill:none;stroke:#8cf5f0;stroke-width:1.05;stroke-linecap:round}
+.scarab .goldline{fill:none;stroke:#e5ca8e;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.scarab .body{fill:#174d58;stroke:#f0d69b;stroke-width:1.5}
+.scarab .glow{fill:#74eff0;opacity:.8;filter:drop-shadow(0 0 8px #74eff0)}
+.binding{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;position:relative}
+.binding:before{content:"";position:absolute;top:7%;bottom:7%;left:50%;width:1px;background:linear-gradient(transparent,var(--gold),var(--cyan),var(--gold),transparent);box-shadow:0 0 12px #62e8ed66}
+.binding-title{writing-mode:vertical-rl;transform:rotate(180deg);font:600 11px Cinzel;letter-spacing:.19em;color:var(--gold2);background:#071426;padding:12px 5px;z-index:1}
+.ring{width:28px;height:28px;border:2px solid var(--gold);border-radius:50%;background:#071426;box-shadow:0 0 10px #caa35f88,0 0 0 4px #071426;z-index:1}
+.menu{display:grid;gap:8px;z-index:1}
+.menu button{width:47px;height:42px;border:1px solid #caa35f88;border-radius:11px;background:#071a2a;color:var(--gold2);font:17px Cinzel;box-shadow:0 0 12px #caa35f1c;cursor:pointer}
+.menu button:hover,.menu button.active{border-color:var(--cyan);color:#efffff;box-shadow:0 0 14px #62e8ed77;background:#0d2b3a}
+.calendar{min-width:0;padding:17px clamp(8px,1.3vw,20px);border:1px solid #62e8ed4a;border-radius:15px;background:linear-gradient(145deg,#03101fc9,#071b2cc9);box-shadow:inset 0 0 35px #62e8ed0c}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.month{font:600 clamp(18px,2.2vw,25px) Cinzel;color:var(--gold2);letter-spacing:.06em}
+.monthsub{font-size:11px;color:var(--cyan);margin-top:4px}
+.nav{display:flex;gap:7px}.nav button,.today{border:1px solid #caa35f99;border-radius:10px;background:#0a1c2d;color:var(--gold2);padding:8px 12px}
+.today{display:block;margin:0 auto 13px;border-radius:20px;padding:5px 16px;font-size:11px}
+.views{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.views span{padding:6px 12px;border:1px solid #62e8ed55;border-radius:18px;color:#c5f4f3;font-size:10px;letter-spacing:.07em;background:#092033}
+.views .selected{background:#173d49;border-color:var(--gold);color:var(--gold2)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.weekday{text-align:center;color:var(--gold);font:10px Cinzel;padding:7px 0;letter-spacing:.05em}
+.day{min-height:68px;position:relative;border:1px solid #62e8ed35;border-radius:9px;padding:6px;background:#061727bb}
+.day b{font-size:13px;font-weight:500}.day small{display:block;color:#78dfe6;font-size:9px;margin-top:7px}
+.day .dot{position:absolute;right:7px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 6px var(--cyan)}
+.day.dim{opacity:.3}.day.sel{border-color:var(--gold);background:#caa35f20;box-shadow:0 0 12px #caa35f30}
+.details{border-top:1px solid #caa35f77;margin-top:14px;padding-top:12px}
+.date{font:600 21px Cinzel;color:var(--gold2)}.dateinfo{color:var(--cyan);font-size:10px;margin-top:4px}
+.events{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.event{padding:8px 11px;border:1px solid #62e8ed44;border-radius:9px;color:#d9eef0;font-size:10px;background:#09202e}.event b{color:var(--gold2);font-weight:500}
+.foot{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:18px;padding-top:12px;border-top:1px solid #caa35f44;color:var(--muted);font-size:10px}.foot strong{font:12px Cinzel;color:var(--gold2);letter-spacing:.1em}
+.caption{text-align:center;color:#8da4b7;font-size:10px;margin:14px 0 0}
+@media(max-width:850px){.layout{grid-template-columns:minmax(220px,.8fr) 56px minmax(340px,1.2fr)}.day{min-height:58px}}
+@media(max-width:680px){main{padding:13px 9px 22px}.layout{grid-template-columns:1fr;min-height:0}.celestial{min-height:360px;padding:12px 4px 0}.wheel{width:min(78vw,360px)}.scarab{width:min(38%,150px);top:1%}.binding{flex-direction:row;gap:8px;padding:10px 0}.binding:before{left:4%;right:4%;top:50%;bottom:auto;width:auto;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--cyan),var(--gold),transparent)}.binding-title{writing-mode:initial;transform:none;padding:5px 9px}.ring{width:20px;height:20px}.menu{display:flex;flex-wrap:wrap;justify-content:center}.menu button{width:38px;height:34px;font-size:14px}.calendar{padding:12px 8px}.day{min-height:54px;padding:5px 4px}.day b{font-size:11px}.day small{font-size:8px}.weekday{font-size:8px}.foot{flex-wrap:wrap}}
+@media(max-width:390px){.week{gap:3px}.day{min-height:46px}.day small{font-size:7px}.month{font-size:17px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><div class="brandmark">𓂀</div><div><h1>Calendrier égyptien</h1><div class="kicker">Le temps · Les cycles · Les repères</div></div></div>
+ <div class="ankh" aria-hidden="true">☥</div>
+</header>
+<section class="frame">
+<div class="layout">
+ <section class="celestial" aria-label="Roue céleste et scarabée">
+  <div class="scarab" aria-label="Scarabée ailé inspiré de la photo de référence">
+   <svg viewBox="0 0 240 190" role="img" aria-label="Scarabée ailé filigrané">
+    <path class="filament" d="M111 67 C89 45 80 20 85 5 M105 70 C75 52 63 31 64 13 M100 77 C65 65 45 48 43 27 M96 86 C60 82 34 68 23 48 M92 96 C55 101 28 93 9 77 M129 67 C151 45 160 20 155 5 M135 70 C165 52 177 31 176 13 M140 77 C175 65 195 48 197 27 M144 86 C180 82 206 68 217 48 M148 96 C185 101 212 93 231 77"/>
+    <path class="wing" d="M111 78 C82 44 55 25 35 27 C39 66 57 101 91 119 C101 108 108 94 111 78Z"/>
+    <path class="wing" d="M129 78 C158 44 185 25 205 27 C201 66 183 101 149 119 C139 108 132 94 129 78Z"/>
+    <path class="goldline" d="M105 79 C79 59 59 47 43 43 M99 91 C76 82 57 72 39 61 M93 103 C70 99 53 91 32 80 M135 79 C161 59 181 47 197 43 M141 91 C164 82 183 72 201 61 M147 103 C170 99 187 91 208 80"/>
+    <path class="filament" d="M115 57 C102 37 102 20 108 8 M125 57 C138 37 138 20 132 8 M110 63 C94 48 88 34 89 21 M130 63 C146 48 152 34 151 21"/>
+    <path class="body" d="M120 43 C104 43 96 55 98 72 L103 119 C105 141 111 158 120 167 C129 158 135 141 137 119 L142 72 C144 55 136 43 120 43Z"/>
+    <path class="goldline" d="M120 48 L120 159 M101 75 Q120 85 139 75 M103 98 Q120 108 137 98 M106 121 Q120 130 134 121"/>
+    <path class="goldline" d="M109 46 Q120 30 131 46 M114 43 Q111 27 101 20 M126 43 Q129 27 139 20"/>
+    <circle class="glow" cx="120" cy="33" r="3"/>
+    <path class="filament" d="M98 116 C84 130 77 145 79 161 M142 116 C156 130 163 145 161 161 M104 133 C93 146 90 159 94 173 M136 133 C147 146 150 159 146 173"/>
+   </svg>
+  </div>
+  <div class="wheel">
+   <svg viewBox="0 0 420 420" role="img" aria-label="Roue céleste holographique, œil et triangles">
+    <circle class="g" cx="210" cy="210" r="188"/><circle class="g" cx="210" cy="210" r="177"/>
+    <circle class="c" cx="210" cy="210" r="158"/><circle class="f" cx="210" cy="210" r="145"/>
+    <circle class="g" cx="210" cy="210" r="126"/><circle class="c" cx="210" cy="210" r="112"/>
+    <g class="f"><path d="M210 22V398 M22 210H398 M77 77L343 343 M343 77L77 343"/><path d="M210 32L250 210 210 388 170 210Z M32 210L210 170 388 210 210 250Z"/></g>
+    <g class="g"><path d="M210 32L247 142 363 142 269 210 305 322 210 253 115 322 151 210 57 142 173 142Z"/><path d="M210 52L245 175 368 210 245 245 210 368 175 245 52 210 175 175Z"/></g>
+    <g class="c"><path d="M210 84L244 176 336 210 244 244 210 336 176 244 84 210 176 176Z"/><path d="M92 92L328 328 M328 92L92 328"/></g>
+    <g class="f"><circle cx="210" cy="210" r="96"/><circle cx="210" cy="210" r="72"/><path d="M210 54V94 M210 326V366 M54 210H94 M326 210H366"/></g>
+    <g fill="#e0b873"><circle cx="210" cy="22" r="3"/><circle cx="398" cy="210" r="3"/><circle cx="210" cy="398" r="3"/><circle cx="22" cy="210" r="3"/></g>
+    <g class="eye"><path d="M135 210Q210 151 285 210Q210 269 135 210Z"/><circle cx="210" cy="210" r="20"/><circle cx="210" cy="210" r="7" fill="#b4ffff"/></g>
+    <g><text x="210" y="46" text-anchor="middle">SOPDET</text><text x="210" y="383" text-anchor="middle">36 DÉCANS</text></g>
+   </svg>
+  </div>
+  <div class="wheel-title">ROUE CÉLESTE · 36 DÉCANS</div>
+  <div class="wheel-sub">Repères du ciel et du temps</div>
+ </section>
+ <nav class="binding" aria-label="Reliure du temps">
+  <div class="ring"></div><div class="binding-title">RELIURE DU TEMPS</div><div class="ring"></div>
+  <div class="menu"><button class="active" title="Calendrier">⌑</button><button title="Rituels">◇</button><button title="Saisons">◉</button><button title="Pratiques">✧</button><button title="Notes et intentions">✎</button></div><div class="ring"></div>
+ </nav>
+ <section class="calendar" aria-label="Calendrier mensuel">
+  <div class="calhead"><div><div class="month">DÉCEMBRE 2026</div><div class="monthsub">Mois égyptien : Koiak</div></div><div class="nav"><button aria-label="Mois précédent">‹</button><button aria-label="Mois suivant">›</button></div></div>
+  <button class="today">Aujourd'hui</button>
+  <div class="views"><span>Jour</span><span>Semaine</span><span class="selected">Mois</span><span>Année</span></div>
+  <div class="week">
+   <div class="weekday">Lun</div><div class="weekday">Mar</div><div class="weekday">Mer</div><div class="weekday">Jeu</div><div class="weekday">Ven</div><div class="weekday">Sam</div><div class="weekday">Dim</div>
+   <div class="day dim"><b>30</b></div><div class="day"><b>1</b><small>22</small></div><div class="day"><b>2</b><small>23</small></div><div class="day"><b>3</b><small>24</small></div><div class="day"><b>4</b><small>25</small></div><div class="day"><b>5</b><small>26</small></div><div class="day"><b>6</b><small>27</small></div>
+   <div class="day"><b>7</b><small>28</small></div><div class="day"><b>8</b><small>29</small></div><div class="day"><b>9</b><small>30</small></div><div class="day"><b>10</b><small>1</small></div><div class="day"><b>11</b><small>2</small></div><div class="day"><b>12</b><small>3</small></div><div class="day sel"><b>13</b><small>4 Koiak</small></div>
+   <div class="day"><b>14</b><small>5</small></div><div class="day"><b>15</b><small>6</small></div><div class="day"><b>16</b><small>7</small></div><div class="day"><b>17</b><small>8</small></div><div class="day"><b>18</b><small>9</small></div><div class="day"><b>19</b><small>10</small></div><div class="day"><b>20</b><small>11</small></div>
+   <div class="day"><b>21</b><small>12</small></div><div class="day"><b>22</b><small>13</small></div><div class="day"><b>23</b><small>14</small></div><div class="day"><b>24</b><small>15</small></div><div class="day"><b>25</b><small>16</small></div><div class="day"><b>26</b><small>17</small></div><div class="day"><b>27</b><small>18</small></div>
+   <div class="day"><b>28</b><small>19</small></div><div class="day"><b>29</b><small>20</small></div><div class="day"><b>30</b><small>21</small></div><div class="day"><b>31</b><small>22</small></div><div class="day dim"><b>1</b></div><div class="day dim"><b>2</b></div><div class="day dim"><b>3</b></div>
+  </div>
+  <div class="details"><div class="date">4 Koiak</div><div class="dateinfo">Jour sélectionné · affichage égyptien</div><div class="events"><div class="event"><b>10:00</b> · Rendez-vous</div><div class="event"><b>15:30</b> · Temps personnel</div></div></div>
+  <div class="foot"><strong>AKHET · PERET · SHEMU</strong><span>12 mois de 30 jours · 5 jours épagomènes</span></div>
+ </section>
+</div>
+</section>
+<p class="caption">Aperçu de présentation — données fictives, aucune connexion à Mon Nuage et aucun stockage.</p>
+</main>
+</body>
+</html>
