@@ -267,43 +267,31 @@ filter:drop-shadow(0 0 4px rgba(185,149,82,.55))}
 @media(max-width:760px){.top{grid-template-columns:1fr!important;justify-items:center;gap:12px!important}.top-left,.top-center-brand,.top-right{grid-column:1;justify-self:center;text-align:center}.top-center-brand{grid-row:2}.top-right{grid-row:3;max-width:none}.top-logo{width:78px!important;height:78px!important}}
 @media(max-width:420px){.top-center-name span{font-size:23px}.top-center-name small{font-size:8px;letter-spacing:.13em}}
 
-/* Navigation intégrée du Centre de pilotage Mon Univers */
-.universe-nav{position:sticky;top:8px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:9px 11px;border:1px solid rgba(185,149,82,.82);border-radius:9px;background:rgba(4,17,29,.94);box-shadow:0 5px 22px rgba(0,0,0,.32),0 0 13px rgba(185,149,82,.13);backdrop-filter:blur(12px)}
-.universe-nav a,.universe-nav button{font:600 10px Inter,Arial,sans-serif;letter-spacing:.07em;color:var(--gold-light);text-decoration:none}
-.universe-nav-home,.universe-nav button{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:8px 12px;border:1px solid rgba(185,149,82,.55);border-radius:6px;background:transparent}
-.universe-nav-home:hover,.universe-nav button:hover{border-color:var(--cyan);box-shadow:0 0 10px rgba(77,240,255,.2)}
-.universe-nav-actions{display:flex;align-items:center;gap:8px}
-.universe-nav-menu{position:absolute;top:calc(100% + 8px);right:0;width:min(350px,calc(100vw - 44px));max-height:min(70vh,560px);overflow:auto;padding:12px;border:1px solid rgba(185,149,82,.78);border-radius:9px;background:rgba(4,17,29,.98);box-shadow:0 16px 42px rgba(0,0,0,.55)}
-.universe-nav-menu[hidden]{display:none!important}
-.universe-nav-menu-title{margin:2px 4px 10px;color:var(--cyan);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
-.universe-nav-menu a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;margin-top:6px;border:1px solid rgba(185,149,82,.28);border-radius:6px;background:rgba(20,39,54,.38);font-size:11px;letter-spacing:.02em}
-.universe-nav-menu a:hover{border-color:var(--cyan);background:rgba(35,68,82,.48)}
-.universe-nav-menu a[aria-current=page]{border-color:var(--gold);background:rgba(185,149,82,.12)}
-.universe-nav-menu small{font-size:9px;color:#a9bdc2;letter-spacing:0;text-align:right}
-@media(max-width:520px){.universe-nav{top:5px;padding:7px;gap:7px}.universe-nav-home,.universe-nav button{min-height:32px;padding:7px 8px;font-size:9px}.universe-nav-menu{left:0;right:0;width:100%}}
-
+/* Panneau latéral droit — même mécanisme que UNIVERS */
+:root{--gold2:#f0d99b}
+.pilot-edge{position:fixed;z-index:10;right:0;top:104px;bottom:0;width:13px;border-left:3px solid #d8b56b;background:linear-gradient(180deg,rgba(240,217,155,.22),rgba(216,181,107,.08));box-shadow:0 0 19px rgba(216,181,107,.32);transition:width .28s ease,opacity .28s ease;opacity:.9}
+.pilot-edge:hover,.pilot-edge:focus-within{width:340px;opacity:1}
+.pilot{position:absolute;inset:0 0 0 auto;width:337px;padding:23px 20px 20px;background:linear-gradient(180deg,rgba(12,31,51,.98),rgba(7,22,39,.99));border-left:1px solid rgba(216,181,107,.45);box-shadow:-14px 0 38px rgba(0,0,0,.32);overflow-y:auto;transform:translateX(100%);transition:transform .28s ease;pointer-events:none}
+.pilot-edge:hover .pilot,.pilot-edge:focus-within .pilot{transform:translateX(0);pointer-events:auto}
+.pilot-head{display:flex;align-items:center;justify-content:space-between;color:var(--gold2);font:600 15px Cinzel,Georgia,serif;margin:0 0 17px}
+.central-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid rgba(81,216,233,.34);border-radius:30px;background:rgba(25,70,83,.36);font-size:10px;color:#c8e8ed;margin-bottom:21px}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 9px var(--cyan)}
+.pilot-view[hidden]{display:none!important}
+.group-title{font-size:10px;letter-spacing:.13em;color:#b7c5d1;margin:17px 0 8px;text-transform:uppercase}
+.app-list,.control-list{display:flex;flex-direction:column;gap:7px}
+.panel-item{min-height:39px;display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid rgba(150,174,197,.25);border-radius:8px;background:rgba(29,51,72,.66);color:#edf1f4;font-size:11px;text-decoration:none;transition:border-color .2s,background .2s}
+.panel-item:hover{border-color:var(--cyan);background:rgba(38,72,91,.82)}
+.panel-item .qicon{width:22px;text-align:center;font-size:17px;color:var(--gold2)}
+.panel-item.disabled{opacity:.67;cursor:default}
+.panel-item.disabled:hover{border-color:rgba(150,174,197,.25);background:rgba(29,51,72,.66)}
+.switch-button{display:block;width:100%;margin-top:20px;text-align:center;text-decoration:none;padding:12px 9px;border:1px solid var(--gold);border-radius:9px;color:var(--gold2);font:600 12px Cinzel,Georgia,serif;background:rgba(42,53,60,.35);box-shadow:inset 0 0 14px rgba(216,181,107,.08);cursor:pointer}
+.switch-button:hover{background:rgba(216,181,107,.13)}
+@media(max-width:760px){.pilot-edge{top:90px;width:9px}.pilot-edge:hover,.pilot-edge:focus-within{width:min(340px,94vw)}.pilot{width:min(331px,calc(94vw - 9px));padding:20px 15px}}
 </style>
 </head>
 <body>
 <main class="shell"><div class="frame">
-<nav class="universe-nav" id="universeNav" aria-label="Navigation du Centre de pilotage">
-<a class="universe-nav-home" href="https://mon-univers.rodolphetorrestirado.com/">← CENTRE DE PILOTAGE</a>
-<div class="universe-nav-actions">
-<button type="button" id="universeAppsToggle" aria-expanded="false" aria-controls="universeApps">MES APPLICATIONS ▾</button>
-<button type="button" id="universeSettings">PARAMÈTRES</button>
-</div>
-<div class="universe-nav-menu" id="universeApps" hidden>
-<div class="universe-nav-menu-title">Ouvrir une application</div>
-<a href="https://univers-calendrier.rodolphetorrestirado.com/" aria-current="page">Univers Calendrier <small>Application actuelle</small></a>
-<a href="https://ma-musique.rodolphetorrestirado.com/">Univers Musique</a>
-<a href="https://mon-appli-tv.pages.dev/">Univers TV</a>
-<a href="https://ma-gestion-web.rodolphetorrestirado.com/">Univers Gestion</a>
-<a href="https://espace-creatif.rodolphetorrestirado.com/">Espace Créatif</a>
-<a href="https://go-pro.rodolphetorrestirado.com/">GoPro</a>
-<a href="https://guerisseur-dame.rodolphetorrestirado.com/">Guérisseur d’Âme</a>
-<a href="https://contact-intelligent.pages.dev/">Contact Intelligent</a>
-</div>
-</nav>
+
 
 <header class="top"><div class="top-left"><div class="brand">Calendrier égyptien &amp; intentions</div><div class="sub">Cycles · temps · saisons · repères célestes</div></div><div class="top-center-brand"><img class="top-logo" src="./Logo%20R%20dore%CC%81.PNG" alt="Logo R doré"><div class="top-center-name"><span>UNIVERS</span><small>RODOLPHE TORRES TIRADO</small></div></div><div class="top-right sub">Carnet de dates · calendrier égyptien ancien</div></header>
 <div class="ankh" aria-hidden="true">☥</div>
@@ -348,6 +336,48 @@ filter:drop-shadow(0 0 4px rgba(185,149,82,.55))}
 <div id="sectionContent"></div>
 </section>
 </div></main>
+
+<div class="pilot-edge" aria-label="Ouvrir le panneau de pilotage" tabindex="0">
+ <aside class="pilot" aria-label="Panneau latéral de pilotage">
+  <section class="pilot-view" id="applicationsView">
+   <div class="pilot-head"><span>MES APPLICATIONS</span><span aria-hidden="true">✦</span></div>
+   <div class="central-pill"><i class="pulse"></i> Univers · centre central</div>
+   <h2 class="group-title">Mes applications</h2>
+   <nav class="app-list" aria-label="Mes applications">
+    <div class="panel-item disabled" aria-disabled="true"><span class="qicon">☁</span>Univers Nuage · adresse à raccorder</div>
+    <a class="panel-item" href="https://ma-musique.rodolphetorrestirado.com/"><span class="qicon">♫</span>Univers Musique</a>
+    <a class="panel-item" href="https://mon-appli-tv.pages.dev/"><span class="qicon">▣</span>Univers Film et séries</a>
+    <a class="panel-item" href="https://ma-gestion-web.rodolphetorrestirado.com/"><span class="qicon">▤</span>Univers Gestion</a>
+    <a class="panel-item" href="https://espace-creatif.rodolphetorrestirado.com/"><span class="qicon">✧</span>Univers Espace Créatif</a>
+   </nav>
+   <h2 class="group-title">Applications secondaires</h2>
+   <nav class="app-list" aria-label="Applications secondaires">
+    <a class="panel-item" href="https://go-pro.rodolphetorrestirado.com/"><span class="qicon">◉</span>GoPro</a>
+    <a class="panel-item" href="https://guerisseur-dame.rodolphetorrestirado.com/"><span class="qicon">✧</span>Guérisseur d'Âme</a>
+   </nav>
+   <h2 class="group-title">Mes autres applications</h2>
+   <nav class="app-list" aria-label="Mes autres applications">
+    <a class="panel-item" href="https://www.facebook.com/"><span class="qicon">f</span>Facebook</a>
+    <a class="panel-item" href="https://web.whatsapp.com/"><span class="qicon">◌</span>WhatsApp</a>
+    <div class="panel-item disabled" aria-disabled="true"><span class="qicon">＋</span>Autres applications à ajouter</div>
+   </nav>
+   <button class="switch-button" id="showControl" type="button">CENTRE DE PILOTAGE</button>
+  </section>
+  <section class="pilot-view" id="controlView" hidden>
+   <div class="pilot-head"><span>CENTRE DE PILOTAGE</span><span aria-hidden="true">✦</span></div>
+   <div class="central-pill"><i class="pulse"></i> Commandes centrales d’Univers</div>
+   <nav class="control-list" aria-label="Outils du centre de pilotage">
+    <a class="panel-item" href="https://univers-calendrier.rodolphetorrestirado.com/" aria-current="page"><span class="qicon">▦</span>Univers Calendrier · application actuelle</a>
+    <div class="panel-item disabled" aria-disabled="true"><span class="qicon">⌘</span>Univers NAVE</div>
+    <div class="panel-item disabled" aria-disabled="true"><span class="qicon">▥</span>Univers Entreprise</div>
+    <div class="panel-item disabled" aria-disabled="true"><span class="qicon">⚙</span>Paramètres</div>
+    <a class="panel-item" href="https://univers.rodolphetorrestirado.com/"><span class="qicon">⌂</span>Retour à UNIVERS</a>
+   </nav>
+   <button class="switch-button" id="showApplications" type="button">MES APPLICATIONS</button>
+  </section>
+ </aside>
+</div>
+
 <script>
 var $=function(s){return document.querySelector(s)};
 var months=['Thot','Paopi','Hathor','Koiak','Tybi','Mechir','Phamenoth','Pharmouthi','Pachon','Payni','Epiphi','Mesore'];
@@ -376,17 +406,13 @@ function sectionHtml(i){if(i===0)return '<div class="spread"><section class="boo
 if(i===1)return '<div class="section-grid"><article class="info-card"><h3>Rituels</h3><p>Préparer les rituels et les relier aux dates du calendrier.</p></article><article class="info-card"><h3>Les trois saisons</h3><p>Akhet · Inondation, Peret · Émergence, Shemu · Récolte.</p></article><article class="info-card"><h3>Repères célestes</h3><p>Décans, cycles lunaires et repères de Sopdet / Sirius, présentés séparément des saisons agricoles.</p></article></div>';
 if(i===2)return '<div class="section-grid"><article class="info-card" style="grid-column:1/-1"><h3>Météo et localisation</h3><p>Entrez au moins deux lettres pour rechercher une ville. Sélectionnez le résultat exact afin d’obtenir les conditions actuelles et la prévision.</p><div class="formline"><input class="form-control" id="weatherCity" placeholder="Ville, code postal ou commune" autocomplete="off"><button class="btn" id="weatherSearch">Rechercher</button></div><div id="weatherResult" class="weather-result" aria-live="polite"></div></article></div>';
 if(i===3)return '<div class="section-grid"><article class="info-card"><h3>Méditation</h3><p>Préparer une séance et noter les observations associées.</p></article><article class="info-card"><h3>Respiration et recentrage</h3><p>Un espace pour organiser les exercices et les moments de recentrage.</p></article><article class="info-card"><h3>Journal de pratique</h3><p>Noter les pratiques réalisées et les éléments à reprendre.</p></article><article class="info-card"><h3>Suivi personnel</h3><p>Relier les pratiques aux dates et aux intentions du calendrier.</p></article><article class="info-card"><h3>Notes et intentions</h3><p>Écrire et retrouver les notes, intentions et réflexions liées aux pratiques.</p></article></div>';
-if(i===4)return '<div class="section-grid"><article class="info-card"><h3>Affichage du calendrier</h3><p>Choisissez le calendrier affiché par défaut.</p><select class="form-control" id="settingCalendar"><option value="egyptian" selected>Égyptien ancien</option><option value="gregorian">Grégorien</option></select></article><article class="info-card"><h3>Vues</h3><p>Jour, semaine, mois et année sont accessibles depuis le calendrier principal.</p></article><article class="info-card"><h3>Catégories et symboles</h3><p>Les catégories sont représentées par des symboles égyptiens personnalisables, sans sélecteur de couleur.</p></article><article class="info-card"><h3>Stockage central</h3><p>Mon Univers est la seule destination prévue pour les agendas, contacts et documents. Cette application ne possède aucun stockage propre.</p></article></div>'}
+if(i===4)return '<div class="section-grid"><article class="info-card"><h3>Affichage du calendrier</h3><p>Choisissez le calendrier affiché par défaut.</p><select class="form-control" id="settingCalendar"><option value="egyptian" selected>Égyptien ancien</option><option value="gregorian">Grégorien</option></select></article><article class="info-card"><h3>Vues</h3><p>Jour, semaine, mois et année sont accessibles depuis le calendrier principal.</p></article><article class="info-card"><h3>Catégories et symboles</h3><p>Les catégories sont représentées par des symboles égyptiens personnalisables, sans sélecteur de couleur.</p></article><article class="info-card"><h3>Stockage central</h3><p>UNIVERS est la seule destination prévue pour les agendas, contacts et documents. Cette application ne possède aucun stockage propre.</p></article></div>'}
 function wireAgenda(){var form=$('#agendaForm'),date=$('#agendaDate'),title=$('#agendaTitle'),category=$('#agendaCategory');date.value=key(selected);var icons=$('#iconLibrary');function chooseIcon(v){selectedIcon=v;icons.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.icon===v))})}var categoryIcons={'Personnel':'𓋹','Professionnel':'𓇋','Anniversaire':'𓇳','Médecin':'𓂀','Dentiste':'𓆸','Enfants / école':'𓆣','Rendez-vous école':'𓇋','Réunion':'𓊹','Voyage':'𓇳','Rituel':'𓆄','Rappel':'𓂀','Échéance':'𓊹'};category.addEventListener('input',function(){var match=Object.keys(categoryIcons).find(function(k){return k.toLocaleLowerCase('fr')===category.value.trim().toLocaleLowerCase('fr')});if(match)chooseIcon(categoryIcons[match])});icons.addEventListener('click',function(e){var b=e.target.closest('[data-icon]');if(!b)return;chooseIcon(b.dataset.icon)});title.addEventListener('input',function(){var p=title.selectionStart,v=title.value;if(v.length)title.value=v.charAt(0).toLocaleUpperCase('fr-FR')+v.slice(1);try{title.setSelectionRange(p,p)}catch(e){}});$('#newAgenda').onclick=function(){form.reset();date.value=key(selected);$('#agendaFormTitle').textContent='NOUVEL AGENDA / ÉVÉNEMENT';$('#agendaName').focus()};form.addEventListener('submit',function(e){e.preventDefault();var fd=new FormData(form),name=String(fd.get('agendaName')||'').trim(),description=String(fd.get('description')||'').trim(),categoryName=String(fd.get('category')||'').trim();if(!name)return;var agenda=agendas.find(function(a){return a.name.toLocaleLowerCase('fr')===name.toLocaleLowerCase('fr')});if(!agenda){agenda={id:'a'+Date.now(),name:name,category:categoryName,description:description,icon:selectedIcon,events:[]};agendas.push(agenda)}else{agenda.category=categoryName||agenda.category;agenda.description=description||agenda.description;agenda.icon=selectedIcon}var dateValue=fd.get('date'),startTime=fd.get('start'),endTime=fd.get('end');if(dateValue){var conflict=agendas.some(function(a){return a.events.some(function(ev){return ev.date===dateValue&&ev.start&&startTime&&ev.start<endTime&&ev.end>startTime})});if(conflict&&!confirm('Un autre événement semble chevaucher cet horaire. Ajouter quand même ?'))return;agenda.events.push({id:'e'+Date.now(),title:name.charAt(0).toLocaleUpperCase('fr-FR')+name.slice(1),date:dateValue,start:startTime,end:endTime,place:fd.get('place'),repeat:fd.get('repeat'),reminders:Array.from(form.elements.reminder.selectedOptions).map(function(o){return o.value}),priority:fd.get('priority'),participants:fd.get('participants'),notes:description+' '+String(fd.get('notes')||''),icon:selectedIcon,category:categoryName})}activeAgendaId=agenda.id;renderAgendaList();renderCalendar();$('#agendaFormTitle').textContent='AGENDA CRÉÉ / MIS À JOUR POUR CETTE SESSION';form.reset();date.value=key(selected)});renderAgendaList()}
 function renderAgendaList(){var list=$('#agendaList'),day=$('#dayEvents');if(!list)return;list.innerHTML='';agendas.forEach(function(a){var b=document.createElement('button');b.className='agenda-item'+(a.id===activeAgendaId?' active':'');b.innerHTML='<span class="egypt-icon">'+a.icon+'</span><span>'+escapeHtml(a.name)+'<small>'+a.category+' · '+a.events.length+' élément(s)</small></span>';b.onclick=function(){activeAgendaId=a.id;renderAgendaList()};list.appendChild(b)});if(!agendas.length)list.innerHTML='<p class="intro">Aucun agenda créé dans cette session.</p>';if(day){day.innerHTML='';var found=[];agendas.forEach(function(a){a.events.forEach(function(e){if(e.date===key(selected))found.push(e)})});day.innerHTML=found.length?found.map(function(e){return '<div class="event-entry">'+e.icon+' <b>'+escapeHtml(e.title)+'</b><br><span>'+escapeHtml(e.date)+' · '+escapeHtml(e.start||'Horaire libre')+' · '+escapeHtml(e.place||'Lieu non précisé')+'</span></div>'}).join(''):'<p class="intro">Aucun événement pour la date sélectionnée.</p>'}}
 function escapeHtml(v){return String(v||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 async function wireWeather(){var input=$('#weatherCity'),box=$('#weatherResult'),btn=$('#weatherSearch');btn.onclick=async function(){var q=input.value.trim();if(q.length<2){box.textContent='Saisissez au moins deux lettres.';return}box.textContent='Recherche en cours…';try{var r=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=8&language=fr&format=json');var j=await r.json(),cities=j.results||[];if(!cities.length){box.textContent='Aucune ville trouvée.';return}if(cities.length>1){box.innerHTML='<p>Choisissez la ville :</p>'+cities.map(function(c,i){return '<button class="btn" data-city="'+i+'">'+escapeHtml([c.name,c.admin1,c.country].filter(Boolean).join(', '))+'</button>'}).join(' ');box.querySelectorAll('[data-city]').forEach(function(b){b.onclick=function(){loadWeather(cities[Number(b.dataset.city)])}})}else loadWeather(cities[0])}catch(e){box.textContent='Le service météo est momentanément indisponible.'}}}
 async function loadWeather(c){var box=$('#weatherResult');box.textContent='Chargement des conditions…';try{var r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+c.latitude+'&longitude='+c.longitude+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=5&timezone=auto');var j=await r.json(),v=j.current;weatherCity=c.name;$('#weatherSummary').textContent=c.name+' · '+Math.round(v.temperature_2m)+' °C';box.innerHTML='<div class="info-card"><h3>'+escapeHtml(c.name)+' · '+Math.round(v.temperature_2m)+' °C</h3><p>Ressenti '+Math.round(v.apparent_temperature)+' °C · Humidité '+v.relative_humidity_2m+' % · Vent '+v.wind_speed_10m+' km/h</p></div><div class="section-grid">'+j.daily.time.map(function(d,i){return '<div class="info-card"><h3>'+new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'short'})+'</h3><p>'+j.daily.temperature_2m_max[i]+'° / '+j.daily.temperature_2m_min[i]+'°</p></div>'}).join('')+'</div>'}catch(e){box.textContent='Impossible de charger la météo pour le moment.'}}
 function wireSettings(){var s=$('#settingCalendar');s.value=system;s.onchange=function(){system=s.value;$('#calendarSystem').value=system;renderCalendar()}}
-var universeAppsToggle=$('#universeAppsToggle'),universeAppsMenu=$('#universeApps');
-universeAppsToggle.addEventListener('click',function(){var opening=universeAppsMenu.hidden;universeAppsMenu.hidden=!opening;universeAppsToggle.setAttribute('aria-expanded',String(opening))});
-document.addEventListener('click',function(e){if(!e.target.closest('#universeNav')){universeAppsMenu.hidden=true;universeAppsToggle.setAttribute('aria-expanded','false')}});
-$('#universeSettings').addEventListener('click',function(){universeAppsMenu.hidden=true;universeAppsToggle.setAttribute('aria-expanded','false');$('#bookSpine').querySelectorAll('.ring').forEach(function(x){x.classList.toggle('active',x.dataset.section==='4')});openSection(4)});
 $('#prev').onclick=function(){if(view==='day')selected.setDate(selected.getDate()-1);else if(view==='week')selected.setDate(selected.getDate()-7);else changeMonth(view==='year'?-12:-1);if(view==='day'||view==='week')cursor=new Date(selected);renderCalendar()};
 $('#next').onclick=function(){if(view==='day')selected.setDate(selected.getDate()+1);else if(view==='week')selected.setDate(selected.getDate()+7);else changeMonth(view==='year'?12:1);if(view==='day'||view==='week')cursor=new Date(selected);renderCalendar()};
 $('#today').onclick=function(){cursor=new Date(now);selected=new Date(now);renderCalendar()};
@@ -394,5 +420,16 @@ $('#calendarSystem').onchange=function(){system=this.value;renderCalendar()};
 $('#views').onclick=function(e){if(e.target.dataset.view){view=e.target.dataset.view;renderCalendar()}};
 $('#weatherQuick').onclick=function(){openSection(2)};
 drawWheel();drawNile(selected.getMonth());renderCalendar();
+
+(function(){
+ const apps=document.getElementById('applicationsView');
+ const control=document.getElementById('controlView');
+ const showControl=document.getElementById('showControl');
+ const showApplications=document.getElementById('showApplications');
+ const edge=document.querySelector('.pilot-edge');
+ showControl.addEventListener('click',function(){apps.hidden=true;control.hidden=false;});
+ showApplications.addEventListener('click',function(){control.hidden=true;apps.hidden=false;});
+ edge.addEventListener('keydown',function(event){if(event.key==='Enter'||event.key===' '){event.preventDefault();edge.classList.toggle('keyboard-open');}});
+})();
 </script>
 </body></html>
