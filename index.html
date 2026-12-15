@@ -274,7 +274,7 @@ filter:drop-shadow(0 0 4px rgba(185,149,82,.55))}
 .pilot{position:absolute;inset:0 0 0 auto;width:337px;padding:23px 20px 20px;background:linear-gradient(180deg,rgba(12,31,51,.98),rgba(7,22,39,.99));border-left:1px solid rgba(216,181,107,.45);box-shadow:-14px 0 38px rgba(0,0,0,.32);overflow-y:auto;transform:translateX(100%);transition:transform .28s ease;pointer-events:none}
 .pilot-edge:hover .pilot,.pilot-edge:focus-within .pilot{transform:translateX(0);pointer-events:auto}
 .pilot-head{display:flex;align-items:center;justify-content:space-between;color:var(--gold2);font:600 15px Cinzel,Georgia,serif;margin:0 0 17px}
-.central-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid rgba(81,216,233,.34);border-radius:30px;background:rgba(25,70,83,.36);font-size:10px;color:#c8e8ed;margin-bottom:21px}
+.central-pill{text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid rgba(81,216,233,.34);border-radius:30px;background:rgba(25,70,83,.36);font-size:10px;color:#c8e8ed;margin-bottom:21px}
 .pulse{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 9px var(--cyan)}
 .pilot-view[hidden]{display:none!important}
 .group-title{font-size:10px;letter-spacing:.13em;color:#b7c5d1;margin:17px 0 8px;text-transform:uppercase}
@@ -341,7 +341,7 @@ filter:drop-shadow(0 0 4px rgba(185,149,82,.55))}
  <aside class="pilot" aria-label="Panneau latéral de pilotage">
   <section class="pilot-view" id="applicationsView">
    <div class="pilot-head"><span>MES APPLICATIONS</span><span aria-hidden="true">✦</span></div>
-   <div class="central-pill"><i class="pulse"></i> Univers · centre central</div>
+   <a class="central-pill" href="https://univers.rodolphetorrestirado.com/" aria-label="Retour à UNIVERS"><i class="pulse"></i> Univers · centre central</a>
    <h2 class="group-title">Mes applications</h2>
    <nav class="app-list" aria-label="Mes applications">
     <div class="panel-item disabled" aria-disabled="true"><span class="qicon">☁</span>Univers Nuage · adresse à raccorder</div>
@@ -367,7 +367,6 @@ filter:drop-shadow(0 0 4px rgba(185,149,82,.55))}
    <div class="pilot-head"><span>CENTRE DE PILOTAGE</span><span aria-hidden="true">✦</span></div>
    <div class="central-pill"><i class="pulse"></i> Commandes centrales d’Univers</div>
    <nav class="control-list" aria-label="Outils du centre de pilotage">
-    <a class="panel-item" href="https://univers.rodolphetorrestirado.com/"><span class="qicon">⌂</span>UNIVERS · Accueil initial</a>
     <a class="panel-item" href="https://univers-calendrier.rodolphetorrestirado.com/" aria-current="page"><span class="qicon">▦</span>UNIVERS CALENDRIER · Application actuelle</a>
     <div class="panel-item disabled" aria-disabled="true"><span class="qicon">⌘</span>UNIVERS NAVE</div>
     <div class="panel-item disabled" aria-disabled="true"><span class="qicon">▥</span>UNIVERS ENTREPRISE</div>
