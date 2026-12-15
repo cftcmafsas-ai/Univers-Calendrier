@@ -242,11 +242,25 @@ linear-gradient(#ead5a6,#ead5a6) right 0 bottom 0/54px 2px no-repeat,
 linear-gradient(#ead5a6,#ead5a6) right 0 bottom 0/2px 54px no-repeat!important;
 filter:drop-shadow(0 0 4px rgba(185,149,82,.55))}
 
+
+/* Logo central entre les deux intitulés de l’en-tête */
+.top{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center!important;gap:clamp(12px,2.4vw,34px)!important}
+.top-left{min-width:0}
+.top-right{text-align:right;justify-self:end;max-width:290px;line-height:1.6}
+.top-logo{display:block;width:clamp(58px,7vw,88px);height:clamp(58px,7vw,88px);object-fit:contain;object-position:center;justify-self:center;background:transparent}
+@media(max-width:760px){
+ .top{grid-template-columns:minmax(0,1fr) auto;gap:8px 14px!important;align-items:center!important}
+ .top-logo{grid-column:2;grid-row:1;width:62px;height:62px}
+ .top-left{grid-column:1;grid-row:1}
+ .top-right{grid-column:1/-1;grid-row:2;justify-self:center;text-align:center;max-width:none}
+}
+@media(max-width:420px){.top-logo{width:52px;height:52px}.top .brand{font-size:14px;letter-spacing:.045em}.top .sub{font-size:9px}}
+
 </style>
 </head>
 <body>
 <main class="shell"><div class="frame">
-<header class="top"><div><div class="brand">Calendrier égyptien & intentions</div><div class="sub">Cycles · temps · saisons · repères célestes</div></div><div class="sub">Carnet de dates · calendrier égyptien ancien</div></header>
+<header class="top"><div class="top-left"><div class="brand">Calendrier égyptien & intentions</div><div class="sub">Cycles · temps · saisons · repères célestes</div></div><img class="top-logo" src="https://raw.githubusercontent.com/cftcmafsas-ai/test-contact-intelligent/main/Logo%20R%20dore%CC%81%20transparent.PNG" alt="Logo R doré"><div class="top-right sub">Carnet de dates · calendrier égyptien ancien</div></header>
 <div class="ankh" aria-hidden="true">☥</div>
 <div class="book-layout" id="bookLayout">
 <aside class="left">
