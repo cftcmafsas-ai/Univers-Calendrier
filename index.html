@@ -266,10 +266,45 @@ filter:drop-shadow(0 0 4px rgba(185,149,82,.55))}
 .top-center-name small{font:500 9px Inter,Arial,sans-serif;letter-spacing:.17em;color:#d4bd87;text-transform:uppercase}
 @media(max-width:760px){.top{grid-template-columns:1fr!important;justify-items:center;gap:12px!important}.top-left,.top-center-brand,.top-right{grid-column:1;justify-self:center;text-align:center}.top-center-brand{grid-row:2}.top-right{grid-row:3;max-width:none}.top-logo{width:78px!important;height:78px!important}}
 @media(max-width:420px){.top-center-name span{font-size:23px}.top-center-name small{font-size:8px;letter-spacing:.13em}}
+
+/* Navigation intégrée du Centre de pilotage Mon Univers */
+.universe-nav{position:sticky;top:8px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:9px 11px;border:1px solid rgba(185,149,82,.82);border-radius:9px;background:rgba(4,17,29,.94);box-shadow:0 5px 22px rgba(0,0,0,.32),0 0 13px rgba(185,149,82,.13);backdrop-filter:blur(12px)}
+.universe-nav a,.universe-nav button{font:600 10px Inter,Arial,sans-serif;letter-spacing:.07em;color:var(--gold-light);text-decoration:none}
+.universe-nav-home,.universe-nav button{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:8px 12px;border:1px solid rgba(185,149,82,.55);border-radius:6px;background:transparent}
+.universe-nav-home:hover,.universe-nav button:hover{border-color:var(--cyan);box-shadow:0 0 10px rgba(77,240,255,.2)}
+.universe-nav-actions{display:flex;align-items:center;gap:8px}
+.universe-nav-menu{position:absolute;top:calc(100% + 8px);right:0;width:min(350px,calc(100vw - 44px));max-height:min(70vh,560px);overflow:auto;padding:12px;border:1px solid rgba(185,149,82,.78);border-radius:9px;background:rgba(4,17,29,.98);box-shadow:0 16px 42px rgba(0,0,0,.55)}
+.universe-nav-menu[hidden]{display:none!important}
+.universe-nav-menu-title{margin:2px 4px 10px;color:var(--cyan);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.universe-nav-menu a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;margin-top:6px;border:1px solid rgba(185,149,82,.28);border-radius:6px;background:rgba(20,39,54,.38);font-size:11px;letter-spacing:.02em}
+.universe-nav-menu a:hover{border-color:var(--cyan);background:rgba(35,68,82,.48)}
+.universe-nav-menu a[aria-current=page]{border-color:var(--gold);background:rgba(185,149,82,.12)}
+.universe-nav-menu small{font-size:9px;color:#a9bdc2;letter-spacing:0;text-align:right}
+@media(max-width:520px){.universe-nav{top:5px;padding:7px;gap:7px}.universe-nav-home,.universe-nav button{min-height:32px;padding:7px 8px;font-size:9px}.universe-nav-menu{left:0;right:0;width:100%}}
+
 </style>
 </head>
 <body>
 <main class="shell"><div class="frame">
+<nav class="universe-nav" id="universeNav" aria-label="Navigation du Centre de pilotage">
+<a class="universe-nav-home" href="https://mon-univers.rodolphetorrestirado.com/">← CENTRE DE PILOTAGE</a>
+<div class="universe-nav-actions">
+<button type="button" id="universeAppsToggle" aria-expanded="false" aria-controls="universeApps">MES APPLICATIONS ▾</button>
+<button type="button" id="universeSettings">PARAMÈTRES</button>
+</div>
+<div class="universe-nav-menu" id="universeApps" hidden>
+<div class="universe-nav-menu-title">Ouvrir une application</div>
+<a href="https://univers-calendrier.rodolphetorrestirado.com/" aria-current="page">Univers Calendrier <small>Application actuelle</small></a>
+<a href="https://ma-musique.rodolphetorrestirado.com/">Univers Musique</a>
+<a href="https://mon-appli-tv.pages.dev/">Univers TV</a>
+<a href="https://ma-gestion-web.rodolphetorrestirado.com/">Univers Gestion</a>
+<a href="https://espace-creatif.rodolphetorrestirado.com/">Espace Créatif</a>
+<a href="https://go-pro.rodolphetorrestirado.com/">GoPro</a>
+<a href="https://guerisseur-dame.rodolphetorrestirado.com/">Guérisseur d’Âme</a>
+<a href="https://contact-intelligent.pages.dev/">Contact Intelligent</a>
+</div>
+</nav>
+
 <header class="top"><div class="top-left"><div class="brand">Calendrier égyptien &amp; intentions</div><div class="sub">Cycles · temps · saisons · repères célestes</div></div><div class="top-center-brand"><img class="top-logo" src="./Logo%20R%20dore%CC%81.PNG" alt="Logo R doré"><div class="top-center-name"><span>UNIVERS</span><small>RODOLPHE TORRES TIRADO</small></div></div><div class="top-right sub">Carnet de dates · calendrier égyptien ancien</div></header>
 <div class="ankh" aria-hidden="true">☥</div>
 <div class="book-layout" id="bookLayout">
@@ -348,6 +383,10 @@ function escapeHtml(v){return String(v||'').replace(/[&<>"']/g,function(c){retur
 async function wireWeather(){var input=$('#weatherCity'),box=$('#weatherResult'),btn=$('#weatherSearch');btn.onclick=async function(){var q=input.value.trim();if(q.length<2){box.textContent='Saisissez au moins deux lettres.';return}box.textContent='Recherche en cours…';try{var r=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=8&language=fr&format=json');var j=await r.json(),cities=j.results||[];if(!cities.length){box.textContent='Aucune ville trouvée.';return}if(cities.length>1){box.innerHTML='<p>Choisissez la ville :</p>'+cities.map(function(c,i){return '<button class="btn" data-city="'+i+'">'+escapeHtml([c.name,c.admin1,c.country].filter(Boolean).join(', '))+'</button>'}).join(' ');box.querySelectorAll('[data-city]').forEach(function(b){b.onclick=function(){loadWeather(cities[Number(b.dataset.city)])}})}else loadWeather(cities[0])}catch(e){box.textContent='Le service météo est momentanément indisponible.'}}}
 async function loadWeather(c){var box=$('#weatherResult');box.textContent='Chargement des conditions…';try{var r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+c.latitude+'&longitude='+c.longitude+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=5&timezone=auto');var j=await r.json(),v=j.current;weatherCity=c.name;$('#weatherSummary').textContent=c.name+' · '+Math.round(v.temperature_2m)+' °C';box.innerHTML='<div class="info-card"><h3>'+escapeHtml(c.name)+' · '+Math.round(v.temperature_2m)+' °C</h3><p>Ressenti '+Math.round(v.apparent_temperature)+' °C · Humidité '+v.relative_humidity_2m+' % · Vent '+v.wind_speed_10m+' km/h</p></div><div class="section-grid">'+j.daily.time.map(function(d,i){return '<div class="info-card"><h3>'+new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'short'})+'</h3><p>'+j.daily.temperature_2m_max[i]+'° / '+j.daily.temperature_2m_min[i]+'°</p></div>'}).join('')+'</div>'}catch(e){box.textContent='Impossible de charger la météo pour le moment.'}}
 function wireSettings(){var s=$('#settingCalendar');s.value=system;s.onchange=function(){system=s.value;$('#calendarSystem').value=system;renderCalendar()}}
+var universeAppsToggle=$('#universeAppsToggle'),universeAppsMenu=$('#universeApps');
+universeAppsToggle.addEventListener('click',function(){var opening=universeAppsMenu.hidden;universeAppsMenu.hidden=!opening;universeAppsToggle.setAttribute('aria-expanded',String(opening))});
+document.addEventListener('click',function(e){if(!e.target.closest('#universeNav')){universeAppsMenu.hidden=true;universeAppsToggle.setAttribute('aria-expanded','false')}});
+$('#universeSettings').addEventListener('click',function(){universeAppsMenu.hidden=true;universeAppsToggle.setAttribute('aria-expanded','false');$('#bookSpine').querySelectorAll('.ring').forEach(function(x){x.classList.toggle('active',x.dataset.section==='4')});openSection(4)});
 $('#prev').onclick=function(){if(view==='day')selected.setDate(selected.getDate()-1);else if(view==='week')selected.setDate(selected.getDate()-7);else changeMonth(view==='year'?-12:-1);if(view==='day'||view==='week')cursor=new Date(selected);renderCalendar()};
 $('#next').onclick=function(){if(view==='day')selected.setDate(selected.getDate()+1);else if(view==='week')selected.setDate(selected.getDate()+7);else changeMonth(view==='year'?12:1);if(view==='day'||view==='week')cursor=new Date(selected);renderCalendar()};
 $('#today').onclick=function(){cursor=new Date(now);selected=new Date(now);renderCalendar()};
