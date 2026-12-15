@@ -256,11 +256,21 @@ filter:drop-shadow(0 0 4px rgba(185,149,82,.55))}
 }
 @media(max-width:420px){.top-logo{width:52px;height:52px}.top .brand{font-size:14px;letter-spacing:.045em}.top .sub{font-size:9px}}
 
+
+/* Identité centrale Univers : ancien logo externe nettoyé, logo local centré */
+.top{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;gap:clamp(12px,2.4vw,34px)!important}
+.top-center-brand{display:flex;align-items:center;justify-content:center;gap:14px;justify-self:center;min-width:0}
+.top-logo{display:block;width:78px!important;height:78px!important;min-width:78px;min-height:78px;object-fit:contain;object-position:center;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;filter:none;flex:0 0 78px}
+.top-center-name{display:flex;flex-direction:column;justify-content:center;gap:5px;white-space:nowrap}
+.top-center-name span{font:600 27px Cinzel,Georgia,serif;letter-spacing:.13em;color:var(--gold-light);line-height:1.15;text-shadow:none}
+.top-center-name small{font:500 9px Inter,Arial,sans-serif;letter-spacing:.17em;color:#d4bd87;text-transform:uppercase}
+@media(max-width:760px){.top{grid-template-columns:1fr!important;justify-items:center;gap:12px!important}.top-left,.top-center-brand,.top-right{grid-column:1;justify-self:center;text-align:center}.top-center-brand{grid-row:2}.top-right{grid-row:3;max-width:none}.top-logo{width:78px!important;height:78px!important}}
+@media(max-width:420px){.top-center-name span{font-size:23px}.top-center-name small{font-size:8px;letter-spacing:.13em}}
 </style>
 </head>
 <body>
 <main class="shell"><div class="frame">
-<header class="top"><div class="top-left"><div class="brand">Calendrier égyptien & intentions</div><div class="sub">Cycles · temps · saisons · repères célestes</div></div><img class="top-logo" src="https://raw.githubusercontent.com/cftcmafsas-ai/test-contact-intelligent/main/Logo%20R%20dore%CC%81%20transparent.PNG" alt="Logo R doré"><div class="top-right sub">Carnet de dates · calendrier égyptien ancien</div></header>
+<header class="top"><div class="top-left"><div class="brand">Calendrier égyptien &amp; intentions</div><div class="sub">Cycles · temps · saisons · repères célestes</div></div><div class="top-center-brand"><img class="top-logo" src="./Logo%20R%20dore%CC%81.PNG" alt="Logo R doré"><div class="top-center-name"><span>UNIVERS</span><small>RODOLPHE TORRES TIRADO</small></div></div><div class="top-right sub">Carnet de dates · calendrier égyptien ancien</div></header>
 <div class="ankh" aria-hidden="true">☥</div>
 <div class="book-layout" id="bookLayout">
 <aside class="left">
